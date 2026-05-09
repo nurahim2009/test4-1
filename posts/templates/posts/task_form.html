@@ -1,0 +1,13 @@
+{% extends 'posts/base.html' %}
+
+{% block content %}
+<div class="task-card">
+    <h2>🆕 Создать новую задачу</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn-add" style="border:none; cursor:pointer;">Создать задачу</button>
+        <a href="{% url 'all_tasks' %}" style="margin-left:10px; color:#666;">Отмена</a>
+    </form>
+</div>
+{% endblock %}

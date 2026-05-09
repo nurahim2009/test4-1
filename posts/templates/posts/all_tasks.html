@@ -1,0 +1,54 @@
+{% extends 'posts/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <h2 class="mb-3">Мои задачи</h2>
+        
+        <!-- Красивый прогрессбар -->
+        <div class="progress mb-4" style="height: 25px;">
+            <div class="progress-bar progress-bar-striped progress-bar-animated bg-success" 
+                 role="progressbar" style="width: {{ progress }}%;">
+                {{ progress }}% выполнено
+            </div>
+        </div>
+
+        {% if progress == 100 and tasks %}
+            <div class="alert alert-success">🔥 Поздравляю! Все задачи выполнены!</div>
+        {% endif %}
+
+        <div class="list-group">
+            {% for task in tasks %}
+                <div class="list-group-item d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="{% if task.is_completed %}task-done{% endif %} fw-bold">
+                            {{ task.title }}
+                        </span>
+                        <br>
+                        <small class="text-muted">Создано: {{ task.created_at|date:"d.m H:i" }}</small>
+                        {% if task.is_completed %}
+                            <br><small class="text-success">Заняло: {{ task.duration }}</small>
+                        {% endif %}
+                    </div>
+                    
+                    <div>
+                        <a href="{% url 'toggle_task' task.pk %}" class="btn btn-outline-primary btn-sm">
+                            {% if task.is_completed %}🔄{% else %}✅{% endif %}
+                        </a>
+                        <a href="{% url 'edit_task' task.pk %}" class="btn btn-outline-secondary btn-sm">✏️</a>
+                        <a href="{% url 'delete_task' task.pk %}" class="btn btn-outline-danger btn-sm">🗑️</a>
+                    </div>
+                </div>
+            {% empty %}
+                <p class="text-center">Задач пока нет. <a href="{% url 'create_task' %}">Создайте первую!</a></p>
+            {% endfor %}
+        </div>
+
+        {% if progress > 0 %}
+            <a href="{% url 'clear_completed' %}" class="btn btn-danger btn-sm mt-3 w-100">
+                🧹 Очистить выполненные задачи
+            </a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

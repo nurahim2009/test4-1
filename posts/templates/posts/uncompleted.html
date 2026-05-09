@@ -1,0 +1,1 @@
+{% extends 'posts/base.html' %} {% block content %} <h2>В процессе</h2> {% for task in tasks %} <div class='task-card'> <b>{{ task.title }}</b> <br> <a href='{% url "toggle_task" task.pk %}'>[Завершить]</a> </div> {% endfor %} {% endblock %}

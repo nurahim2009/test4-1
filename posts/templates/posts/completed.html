@@ -1,0 +1,22 @@
+{{% extends 'posts/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <h2 class="mb-3">✅ Выполненные задачи</h2>
+        <div class="list-group">
+            {% for task in tasks %}
+                <div class="list-group-item d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="task-done fw-bold">{{ task.title }}</span>
+                        <br><small class="text-success">Заняло времени: {{ task.duration }}</small>
+                    </div>
+                    <a href="{% url 'delete_task' task.pk %}" class="btn btn-outline-danger btn-sm">🗑️</a>
+                </div>
+            {% empty %}
+                <p class="text-center">Выполненных задач пока нет.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
